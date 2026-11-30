@@ -1,0 +1,60 @@
+# ── Python ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+backend/venv/
+backend/.venv/
+venv/
+.venv/
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+
+# ── Node / React Native ────────────────────────────────────
+node_modules/
+app/node_modules/
+
+# Expo
+.expo/
+app/.expo/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# ── ML artefacts ──────────────────────────────────────────
+# Trained model files (too large for Git)
+ml/models/
+*.pt
+*.pth
+*.h5
+*.pkl
+*.joblib
+*.onnx
+
+# Large datasets
+ml/data/
+*.csv
+*.json.gz
+*.zip
+*.tar.gz
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# ── OS / editor ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+
+# ── Environment variables (never commit secrets) ──────────
+.env
+.env.*

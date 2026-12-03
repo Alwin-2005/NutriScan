@@ -8,6 +8,7 @@ __pycache__/
 # Virtual environments
 backend/venv/
 backend/.venv/
+ml/.venv/
 venv/
 .venv/
 
@@ -42,6 +43,10 @@ ml/models/
 
 # Large datasets
 ml/data/
+ml/datasets/
+ml/logs/
+ml/artifacts/dish_classifier/checkpoints/
+ml/artifacts/nova_classifier/models/
 *.csv
 *.json.gz
 *.zip

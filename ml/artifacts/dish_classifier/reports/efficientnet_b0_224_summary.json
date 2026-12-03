@@ -1,0 +1,11 @@
+{
+  "run_name": "efficientnet_b0_224",
+  "arch": "efficientnet_b0",
+  "image_size": 224,
+  "best_val_f1": 0.9455,
+  "best_val_acc": 0.9441,
+  "epochs_completed": 15,
+  "total_minutes": 27.74,
+  "peak_vram_mb": 2932.0,
+  "best_checkpoint": "C:\\Users\\User\\Documents\\College\\NutriScan\\ml\\artifacts\\dish_classifier\\checkpoints\\efficientnet_b0_224\\best_model.pth"
+}

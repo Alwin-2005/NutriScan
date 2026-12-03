@@ -111,6 +111,30 @@ export default function ResultScreen({ route, navigation }) {
         </View>
       </View>
 
+      {/* Dish AI Top-3 Predictions */}
+      {product.dish_prediction && (
+        <View style={styles.card}>
+          <Text style={styles.sectionTitle}>Dish AI Predictions</Text>
+          {product.dish_prediction.is_uncertain && (
+            <View style={styles.uncertainBox}>
+              <Text style={styles.uncertainText}>
+                ⚠️ Low confidence — please verify the dish below
+              </Text>
+            </View>
+          )}
+          {(product.dish_prediction.top_3 || []).map((p, idx) => (
+            <View key={p.dish} style={styles.nutrientRow}>
+              <Text style={styles.nutrientLabel}>
+                {idx + 1}. {p.dish}
+              </Text>
+              <Text style={styles.nutrientVal}>
+                {(p.confidence * 100).toFixed(1)}%
+              </Text>
+            </View>
+          ))}
+        </View>
+      )}
+
       {/* Allergen & Blacklist Alerts */}
       {alerts.length > 0 && (
         <View style={styles.alertCard}>
@@ -363,6 +387,17 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: COLORS.onErrorContainer,
     marginTop: 2,
+  },
+  uncertainBox: {
+    backgroundColor: COLORS.tertiaryFixed,
+    padding: 8,
+    borderRadius: RADII.sm,
+    marginBottom: 8,
+  },
+  uncertainText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: COLORS.onTertiaryFixed,
   },
   primaryBtn: {
     flexDirection: 'row',

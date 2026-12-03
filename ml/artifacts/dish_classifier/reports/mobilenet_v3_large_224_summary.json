@@ -1,0 +1,11 @@
+{
+  "run_name": "mobilenet_v3_large_224",
+  "arch": "mobilenet_v3_large",
+  "image_size": 224,
+  "best_val_f1": 0.9389,
+  "best_val_acc": 0.9374,
+  "epochs_completed": 15,
+  "total_minutes": 19.03,
+  "peak_vram_mb": 1589.0,
+  "best_checkpoint": "C:\\Users\\User\\Documents\\College\\NutriScan\\ml\\artifacts\\dish_classifier\\checkpoints\\mobilenet_v3_large_224\\best_model.pth"
+}

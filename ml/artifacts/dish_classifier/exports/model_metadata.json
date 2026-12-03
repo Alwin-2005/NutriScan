@@ -1,0 +1,8 @@
+{
+  "arch": "efficientnet_b0",
+  "num_classes": 24,
+  "best_val_f1": 0.9455,
+  "onnx_size_mb": 15.4,
+  "max_abs_diff_vs_pytorch": 5.97e-05,
+  "cpu_latency_ms": 3.35
+}

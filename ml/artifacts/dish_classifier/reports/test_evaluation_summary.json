@@ -1,0 +1,92 @@
+{
+  "model": "efficientnet_b0_224",
+  "test_samples": 3991,
+  "top1_accuracy": 0.9534,
+  "top3_accuracy": 0.9895,
+  "top5_accuracy": 0.995,
+  "macro_precision": 0.9553,
+  "macro_recall": 0.9536,
+  "macro_f1": 0.9542,
+  "weighted_f1": 0.9535,
+  "ece": 0.0989,
+  "uncertainty_threshold": 0.5,
+  "accepted_coverage": 0.9479,
+  "accepted_accuracy": 0.9759,
+  "top_confused_pairs": [
+    {
+      "count": 12,
+      "true": "poha",
+      "pred": "biryani"
+    },
+    {
+      "count": 8,
+      "true": "biryani",
+      "pred": "poha"
+    },
+    {
+      "count": 5,
+      "true": "samosa",
+      "pred": "vada pav"
+    },
+    {
+      "count": 5,
+      "true": "garlic naan",
+      "pred": "chapati"
+    },
+    {
+      "count": 5,
+      "true": "garlic naan",
+      "pred": "aloo paratha"
+    },
+    {
+      "count": 5,
+      "true": "chana masala",
+      "pred": "paneer masala"
+    },
+    {
+      "count": 4,
+      "true": "masala dosa",
+      "pred": "uttapam"
+    },
+    {
+      "count": 4,
+      "true": "idli",
+      "pred": "aloo gobi"
+    },
+    {
+      "count": 4,
+      "true": "dhokla",
+      "pred": "poha"
+    },
+    {
+      "count": 4,
+      "true": "chapati",
+      "pred": "aloo paratha"
+    },
+    {
+      "count": 4,
+      "true": "chana masala",
+      "pred": "aloo gobi"
+    },
+    {
+      "count": 4,
+      "true": "biryani",
+      "pred": "aloo gobi"
+    },
+    {
+      "count": 4,
+      "true": "aloo gobi",
+      "pred": "paneer masala"
+    },
+    {
+      "count": 3,
+      "true": "vada pav",
+      "pred": "pav bhaji"
+    },
+    {
+      "count": 3,
+      "true": "samosa",
+      "pred": "chana masala"
+    }
+  ]
+}

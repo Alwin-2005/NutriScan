@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   StyleSheet,
@@ -16,6 +16,7 @@ import { COLORS, RADII } from '../theme';
 
 export default function ScannerScreen({ navigation }) {
   const isFocused = useIsFocused();
+  const cameraRef = useRef(null);
   const [permission, requestPermission] = useCameraPermissions();
   const [mode, setMode] = useState('barcode'); // 'barcode' | 'dish'
   const [busy, setBusy] = useState(false);
@@ -66,6 +67,42 @@ export default function ScannerScreen({ navigation }) {
     }
   };
 
+  const handleCaptureDish = async () => {
+    if (busy || !cameraRef.current) return;
+    setBusy(true);
+
+    try {
+      const photo = await cameraRef.current.takePictureAsync({
+        quality: 0.6,
+        base64: true,
+      });
+
+      const response = await fetch(`${API_BASE}/scan/dish/base64`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image_base64: photo.base64 }),
+      });
+      const json = await response.json();
+
+      if (!response.ok) {
+        navigation.navigate('NotFound', {
+          barcode: '',
+          reason: json.detail || `Dish scan error ${response.status}`,
+        });
+      } else {
+        const saved = await saveScanToHistory(json);
+        navigation.navigate('Result', { product: saved });
+      }
+    } catch (err) {
+      navigation.navigate('Offline', {
+        barcode: '',
+        errorMessage: `Dish AI unreachable: ${err.message}`,
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
   if (!permission) {
     return <View style={styles.centered} />;
   }
@@ -89,6 +126,7 @@ export default function ScannerScreen({ navigation }) {
     <View style={styles.container}>
       {isFocused && (
         <CameraView
+          ref={cameraRef}
           style={styles.camera}
           facing="back"
           barcodeScannerSettings={
@@ -105,11 +143,7 @@ export default function ScannerScreen({ navigation }) {
                 style={[styles.toggleBtn, mode === 'barcode' && styles.toggleActive]}
                 onPress={() => setMode('barcode')}
               >
-                <Ionicons
-                  name="barcode-outline"
-                  size={15}
-                  color="#fff"
-                />
+                <Ionicons name="barcode-outline" size={15} color="#fff" />
                 <Text style={styles.toggleText}>BARCODE SCANNER</Text>
               </TouchableOpacity>
 
@@ -132,7 +166,7 @@ export default function ScannerScreen({ navigation }) {
                 <Text style={styles.reticleHint}>
                   {mode === 'barcode'
                     ? 'Align barcode inside frame'
-                    : 'Dish AI model will connect in Step 5'}
+                    : 'Frame the Indian dish & tap shutter'}
                 </Text>
               )}
             </View>
@@ -140,18 +174,28 @@ export default function ScannerScreen({ navigation }) {
 
           {/* Bottom Controls */}
           <View style={styles.bottomBar}>
-            <TouchableOpacity
-              style={styles.manualChip}
-              onPress={() =>
-                navigation.navigate('NotFound', {
-                  barcode: '',
-                  reason: 'Manual entry mode',
-                })
-              }
-            >
-              <Ionicons name="create-outline" size={18} color={COLORS.primary} />
-              <Text style={styles.manualChipText}>Enter Nutrition Manually</Text>
-            </TouchableOpacity>
+            {mode === 'dish' ? (
+              <TouchableOpacity
+                style={styles.shutterBtn}
+                onPress={handleCaptureDish}
+                disabled={busy}
+              >
+                <Ionicons name="camera" size={28} color="#fff" />
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity
+                style={styles.manualChip}
+                onPress={() =>
+                  navigation.navigate('NotFound', {
+                    barcode: '',
+                    reason: 'Manual entry mode',
+                  })
+                }
+              >
+                <Ionicons name="create-outline" size={18} color={COLORS.primary} />
+                <Text style={styles.manualChipText}>Enter Nutrition Manually</Text>
+              </TouchableOpacity>
+            )}
           </View>
         </CameraView>
       )}
@@ -210,7 +254,7 @@ const styles = StyleSheet.create({
   reticleWrap: { alignItems: 'center', justifyContent: 'center' },
   reticleBox: {
     width: 260,
-    height: 170,
+    height: 185,
     borderWidth: 2,
     borderColor: COLORS.primaryFixed,
     borderRadius: RADII.md,
@@ -232,6 +276,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderTopLeftRadius: RADII.lg,
     borderTopRightRadius: RADII.lg,
+  },
+  shutterBtn: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: COLORS.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 4,
   },
   manualChip: {
     flexDirection: 'row',
